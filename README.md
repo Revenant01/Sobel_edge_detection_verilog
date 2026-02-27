@@ -100,23 +100,23 @@ After processing all windows in a block, the mean magnitude is computed. Pixels 
                     ┌──────────────────────────────────────────────────┐
                     │                  sobel_top.v                     │
                     │                                                  │
-  output_pixels.txt │  ┌─────────────┐    valid_data                  │
-  ─────────────────►│  │             ├────────────────────┐           │
-                    │  │             │  in_p{1a,2,1b}_x   │           │
-                    │  │ controller  ├──────────────────►──┤           │
-                    │  │    .v       │  in_m{1a,2,1b}_x   │           │
-                    │  │  (FSM)      │                     │           │
-                    │  │             │  in_p{1a,2,1b}_y   ▼           │
+  output_pixels.txt │  ┌─────────────┐    valid_data                   │
+  ─────────────────►│  │             ├────────────────────┐            │
+                    │  │             │  in_p{1a,2,1b}_x   │            │
+                    │  │ controller  ├──────────────────►─┤            │
+                    │  │    .v       │  in_m{1a,2,1b}_x   │            │
+                    │  │  (FSM)      │                    │            │
+                    │  │             │  in_p{1a,2,1b}_y   ▼            │
                     │  │             ├──────────────────► sobel_inst_x │ ──► Gx (29b)
-  binary_output.txt │  │             │  in_m{1a,2,1b}_y               │
-  ◄─────────────────┤  │             │                   sobel_inst_y │ ──► Gy (29b)
+  binary_output.txt │  │             │  in_m{1a,2,1b}_y                │
+  ◄─────────────────┤  │             │                   sobel_inst_y  │ ──► Gy (29b)
                     │  │             │◄─────────────────── conv_ready  │
                     │  │             │◄─────────────────── data_out    │
-                    │  │             │                                  │
-                    │  │             │  sqrt_num (60b)                  │
+                    │  │             │                                 │
+                    │  │             │  sqrt_num (60b)                 │
                     │  │             ├──────────────────► sqrt_inst    │
                     │  │             │◄─────────────────── sqrt_sq(30b)│
-                    │  └─────────────┘                                  │
+                    │  └─────────────┘                                 │
                     └──────────────────────────────────────────────────┘
 ```
 
